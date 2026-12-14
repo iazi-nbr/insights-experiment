@@ -248,5 +248,5 @@ const prior=widgetVisual;widgetVisual=function(w){if(!['Period line chart','Budg
 const oldGrid=gridRender;gridRender=function(){oldGrid();document.querySelectorAll('#dashboardGrid .dash-widget').forEach((el,i)=>{let w=gridRows().flatMap(r=>r.items)[i];if(w?.type==='Period line chart'){let title=el.querySelector('.widget-head strong');if(title)title.textContent=w.title.replace(/\s*[·–-]\s*(?:last\s+)?\d+\s+months/i,'')}})};render();
 })();
 </script><style>.dashboard-toolbar .category-filter{display:none!important}</style><script>
-(function(){const prior=editorContent;editorContent=function(){prior();const root=$('editorContent');if(!root)return;for(const s of root.querySelectorAll('select')){for(const o of s.options){if(o.value==='Historical'||o.value==='Same period previous year'){o.value='Historical';o.textContent='Same period previous year'}}if(s.getAttribute('onchange')?.includes('ed.comparison'))s.value=ed.comparison||'Historical'}}})();
+(function(){const prior=editorContent;editorContent=function(){prior();const root=$('editorContent');if(!root)return;for(const s of root.querySelectorAll('select')){for(const o of s.options){if(o.value==='Historical'||o.value==='Previous year'){o.value='Historical';o.textContent='Previous year'}}if(s.getAttribute('onchange')?.includes('ed.comparison'))s.value=ed.comparison||'Historical'}}})();
 </script></html>
